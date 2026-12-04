@@ -1,0 +1,3 @@
+H0: rank ≤,trace stat,trace 5% cv,max-eig stat,max-eig 5% cv,reject (trace),reject (max-eig)
+0,111.51,20.2618,108.5,15.8921,True,True
+1,3.01,9.1645,3.01,9.1645,False,False

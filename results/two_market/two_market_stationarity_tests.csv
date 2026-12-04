@@ -1,0 +1,9 @@
+market,series,deterministic,ADF_stat,ADF_p,ADF_lags,PP_stat,PP_p,KPSS_stat,KPSS_p,verdict (2 of 3)
+Amreli,log level,constant,-2.4131,0.1381,17,-2.9198,0.0431,7.8163,0.01,unit root
+Amreli,log level,constant + trend,-4.0624,0.0072,19,-5.4403,0.0,0.5835,0.01,stationary
+Amreli,Δ log (1st diff),constant,-16.5381,0.0,16,-127.4674,0.0,0.0209,0.1,stationary
+Amreli,Δ log (1st diff),constant + trend,-16.5371,0.0,16,-127.4568,0.0,0.019,0.1,stationary
+Rajkot,log level,constant,-1.8358,0.3628,23,-2.6501,0.083,8.1532,0.01,unit root
+Rajkot,log level,constant + trend,-3.369,0.0557,22,-5.2644,0.0001,0.5591,0.01,unit root
+Rajkot,Δ log (1st diff),constant,-16.6578,0.0,22,-140.5494,0.0,0.0254,0.1,stationary
+Rajkot,Δ log (1st diff),constant + trend,-16.658,0.0,22,-140.5366,0.0,0.0247,0.1,stationary

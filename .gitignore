@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Crude-oil prices (Investing.com WTI futures): redistribution not permitted, kept local
+data/raw/Crude_Oil_WTI_Futures_Historical_Data_2011-2025_filled.csv
+data/processed/Crude_Oil_WTI_INR_per_barrel_2011-2025.csv
