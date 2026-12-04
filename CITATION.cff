@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Cotton Price Forecasting: Amreli and Rajkot, Gujarat"
+abstract: "Daily cotton price forecasting for the Amreli and Rajkot APMC markets, 2011-2025: VAR/VECM, ARIMA/SARIMA(X), ARCH/GARCH-X, linear models, XGBoost, MLP and GRU, scored only on days with an original market quote and tested against a naive forecast with Diebold-Mariano tests."
+authors:
+  - family-names: "Ramaka"
+    given-names: "Sathwik"
+  - family-names: "Yaswanthi"
+    given-names: "Kadiri"
+  - name: "Yash"
+repository-code: "https://github.com/sathwikramaka/cotton-price-forecasting-amreli"
+license: MIT
+date-released: 2026-12-04
+keywords:
+  - "price forecasting"
+  - "cotton"
+  - "VECM"
+  - "GARCH"
+  - "XGBoost"
+  - "deep learning"
+  - "agricultural markets"
+  - "Gujarat"
