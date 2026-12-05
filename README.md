@@ -146,6 +146,6 @@ Group project, Market Analytics · M.Sc. Agriculture Analytics (DAU · AAU · II
 |---|---|
 | **Sathwik Ramaka** | [LinkedIn](https://www.linkedin.com/in/sathwikramaka/) · [GitHub](https://github.com/sathwikramaka) |
 | **Kadiri Yaswanthi** | [LinkedIn](https://www.linkedin.com/in/kadiri-yaswanthi-9a632b204/) · [GitHub](https://github.com/YASWANTHI2410) |
-| **Yash** | — |
+| **Yash** | [LinkedIn](https://www.linkedin.com/in/daslaniya-yash-648814290/) · - |
 
 <sub>MIT licence</sub>
