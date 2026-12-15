@@ -1,0 +1,28 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["_Measures","fact_price","dim_date","dim_market","model_results","fact_forecast","dim_model","dim_split","dim_horizon","Chart Model","DataFolder"]
+
+ref table _Measures
+ref table fact_price
+ref table dim_date
+ref table dim_market
+ref table model_results
+ref table fact_forecast
+ref table dim_model
+ref table dim_split
+ref table dim_horizon
+ref table 'Chart Model'
+
+ref cultureInfo en-IN
+

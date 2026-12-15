@@ -1,0 +1,36 @@
+relationship 961d347f-48cd-4df8-bb1b-468763913e34
+	fromColumn: fact_price.Date
+	toColumn: dim_date.Date
+
+relationship 3b572558-d202-41cf-8dc3-22c1f1618a1d
+	fromColumn: fact_price.Market
+	toColumn: dim_market.Market
+
+relationship feaa1019-5cec-4855-b5f1-ebd62e1ae702
+	fromColumn: fact_forecast.Date
+	toColumn: dim_date.Date
+
+relationship 237c6c63-f0c2-47a6-b602-268ab9ef2d12
+	fromColumn: fact_forecast.Model
+	toColumn: dim_model.Model
+
+relationship d4c24428-37dc-4abb-ba0e-f398c96e3c17
+	fromColumn: fact_forecast.Split
+	toColumn: dim_split.Split
+
+relationship aaaf6914-fab5-48a0-948a-f68e7b495ee2
+	fromColumn: fact_forecast.Horizon
+	toColumn: dim_horizon.Horizon
+
+relationship a41d727e-f98c-4d65-944e-62df3881950f
+	fromColumn: model_results.Model
+	toColumn: dim_model.Model
+
+relationship 77dc0be0-8d6a-4945-90ed-12bcf4129bd4
+	fromColumn: model_results.Split
+	toColumn: dim_split.Split
+
+relationship 11cc49b2-a511-4451-a6e9-bac0aa4acac9
+	fromColumn: model_results.Horizon
+	toColumn: dim_horizon.Horizon
+

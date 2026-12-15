@@ -1,0 +1,172 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p1insights",
+  "position": {
+    "x": 840,
+    "y": 520,
+    "z": 0,
+    "height": 184,
+    "width": 424,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key insights",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontWeight": "bold",
+                      "color": "#0B2545"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "▸ ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#E8A317",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Prices bottom in October (−4.7% vs season average) as the new crop arrives and peak in August (+6.5%): an 11-point seasonal swing.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2430"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "▸ ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#E8A317",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "2022 averaged ₹9,780/quintal, more than double 2015 (₹4,358); prices have stayed above ₹7,300 since.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2430"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "▸ ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#E8A317",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Amreli trades ₹28 below Rajkot on average, and the two markets move together.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2430"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3E8EF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

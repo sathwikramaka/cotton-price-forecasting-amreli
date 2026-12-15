@@ -1,0 +1,81 @@
+table fact_price
+	lineageTag: 13d21738-9d9a-44d7-bbaf-f4cf992acde3
+
+	column Date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 4038fafb-3e56-4958-815c-b1d02ccf10da
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Market
+		dataType: string
+		lineageTag: f14bfb6c-f6af-4782-b34d-7c7f8ad2abae
+		summarizeBy: none
+		sourceColumn: Market
+
+	column MinPrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4c0cf035-0d8a-44ce-b137-8388a15c0f0e
+		summarizeBy: none
+		sourceColumn: MinPrice
+
+	column MaxPrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1e07d370-dcfc-4783-90aa-358729375b4d
+		summarizeBy: none
+		sourceColumn: MaxPrice
+
+	column ModalPrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 78ced318-d8c0-4692-aab3-6a1e6bcdc5c8
+		summarizeBy: none
+		sourceColumn: ModalPrice
+
+	column DailyRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 687e1fa9-1621-44ac-8830-3220fba50dca
+		summarizeBy: none
+		sourceColumn: DailyRange
+
+	column LogReturn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: af5978dd-0517-4534-b819-7fee881620d4
+		summarizeBy: none
+		sourceColumn: LogReturn
+
+	column Source
+		dataType: string
+		lineageTag: 63cfabd1-7309-4618-abf7-d4c353eb900c
+		summarizeBy: none
+		sourceColumn: Source
+
+	column SourceGroup
+		dataType: string
+		lineageTag: e3248e4f-968a-4bb4-9364-2723de995fcf
+		summarizeBy: none
+		sourceColumn: SourceGroup
+
+	column IsOriginal
+		dataType: boolean
+		lineageTag: 912024da-31a7-4fc7-b88c-6a840cb50f8b
+		summarizeBy: none
+		sourceColumn: IsOriginal
+
+	partition fact_price = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_price.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Date", type date}, {"Market", type text}, {"MinPrice", type number}, {"MaxPrice", type number}, {"ModalPrice", type number}, {"DailyRange", type number}, {"LogReturn", type number}, {"Source", type text}, {"SourceGroup", type text}, {"IsOriginal", type logical}}, "en-US")
+				in
+				    Typed
+

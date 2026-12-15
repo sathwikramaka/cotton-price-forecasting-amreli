@@ -1,0 +1,82 @@
+table fact_forecast
+	lineageTag: 4bba49df-25af-4b8e-b18f-b74b5355eea9
+
+	column Split
+		dataType: string
+		lineageTag: 5182682c-db94-4077-8e52-8b453950d8d0
+		summarizeBy: none
+		sourceColumn: Split
+
+	column Horizon
+		dataType: string
+		lineageTag: 7f8f7ecb-f2b4-4005-abf5-b9077f02c619
+		summarizeBy: none
+		sourceColumn: Horizon
+
+	column Date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 556c9e12-0ac6-4ad4-8e8a-e5514e4ab0c0
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Model
+		dataType: string
+		lineageTag: 980877f7-5dbc-4170-91d8-db30322a6cb7
+		summarizeBy: none
+		sourceColumn: Model
+
+	column IsOriginal
+		dataType: boolean
+		lineageTag: 04d0dc5c-0390-4771-8c6d-1c0dc676f842
+		summarizeBy: none
+		sourceColumn: IsOriginal
+
+	column Actual
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 71292442-7dad-4549-bdfd-18a4e1688c1a
+		summarizeBy: none
+		sourceColumn: Actual
+
+	column Predicted
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 369f22d8-5abe-4e39-b284-2bd0ec176d78
+		summarizeBy: none
+		sourceColumn: Predicted
+
+	column Error
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3057c593-7554-440f-afb2-323bfe7728e4
+		summarizeBy: none
+		sourceColumn: Error
+
+	column AbsError
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e8aeb78b-d6ef-4d77-a175-ef6e2a7a8173
+		summarizeBy: none
+		sourceColumn: AbsError
+
+	column SqError
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 6f49dc2c-9a73-42b9-8a82-4425cdfe5c6f
+		summarizeBy: none
+		sourceColumn: SqError
+
+	partition fact_forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_forecast.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Split", type text}, {"Horizon", type text}, {"Date", type date}, {"Model", type text}, {"IsOriginal", type logical}, {"Actual", type number}, {"Predicted", type number}, {"Error", type number}, {"AbsError", type number}, {"SqError", type number}}, "en-US")
+				in
+				    Typed
+

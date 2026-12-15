@@ -1,0 +1,25 @@
+table dim_model
+	lineageTag: dc2f7c93-6830-4b62-a6f4-f076244ee366
+
+	column Model
+		dataType: string
+		lineageTag: 5ff8111d-491a-4949-9b48-6d3f7c3b47f4
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Family
+		dataType: string
+		lineageTag: 2a13931b-df1a-4fbd-97c9-841c0f254f57
+		summarizeBy: none
+		sourceColumn: Family
+
+	partition dim_model = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_model.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Model", type text}, {"Family", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,19 @@
+table dim_split
+	lineageTag: d73fab19-340d-4f6e-9717-d55a72856890
+
+	column Split
+		dataType: string
+		lineageTag: 5b813199-b446-475c-a17f-c4173f22513f
+		summarizeBy: none
+		sourceColumn: Split
+
+	partition dim_split = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_split.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Split", type text}}, "en-US")
+				in
+				    Typed
+

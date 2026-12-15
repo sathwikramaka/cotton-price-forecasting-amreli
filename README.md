@@ -53,6 +53,12 @@
 |---|---|---|
 | <img src="results/figures/price_trends.png" width="280"> | <img src="results/figures/rmse_multi_step.png" width="280"> | <img src="results/figures/actual_vs_predicted_weekly_multi-step_80-20.png" width="280"> |
 
+## 📊 Power BI dashboard
+
+A three-page interactive report (market overview, forecast accuracy, season explorer) built on the same data and results: [`powerbi/`](powerbi/).
+
+<img src="powerbi/screenshots/market_overview.jpg" width="760" alt="Power BI market overview page for Amreli and Rajkot cotton prices">
+
 ## 🚀 Run it yourself
 
 ```bash

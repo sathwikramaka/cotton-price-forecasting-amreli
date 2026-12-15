@@ -1,0 +1,14 @@
+Model,Family
+Naive,Benchmark
+GRU,DL
+MLP,DL
+Linear Regression,ML
+Ridge,ML
+XGBoost,ML
+ARIMA,Statistical
+ARIMAX (crude),Statistical
+SARIMA,Statistical
+SARIMAX (crude),Statistical
+VAR (differences),Statistical
+VAR (levels),Statistical
+VECM,Statistical

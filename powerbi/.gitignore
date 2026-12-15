@@ -1,0 +1,4 @@
+# Power BI Desktop local cache and per-user settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json

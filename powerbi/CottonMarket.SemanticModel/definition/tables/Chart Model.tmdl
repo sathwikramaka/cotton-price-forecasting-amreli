@@ -1,0 +1,25 @@
+table 'Chart Model'
+	lineageTag: 893d0f6b-9abc-41b7-947f-6785928c7676
+
+	column Model
+		dataType: string
+		lineageTag: d918544f-866d-4c5e-a2e3-29aba93d912b
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Family
+		dataType: string
+		lineageTag: 8bd2dc4b-306b-4cd5-84f5-83b607a24fdc
+		summarizeBy: none
+		sourceColumn: Family
+
+	partition 'Chart Model' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_model.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Model", type text}, {"Family", type text}}, "en-US")
+				in
+				    Typed
+

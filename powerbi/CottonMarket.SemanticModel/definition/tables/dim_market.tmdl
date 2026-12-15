@@ -1,0 +1,31 @@
+table dim_market
+	lineageTag: c48f8606-98e2-4b2d-bbce-c228f43e888e
+
+	column Market
+		dataType: string
+		lineageTag: 98a9ccc3-6865-4d6d-82eb-7252137b6365
+		summarizeBy: none
+		sourceColumn: Market
+
+	column District
+		dataType: string
+		lineageTag: 9878146e-61e5-4a65-94db-abb1651e0b2e
+		summarizeBy: none
+		sourceColumn: District
+
+	column State
+		dataType: string
+		lineageTag: 24f63f1f-6468-4efa-8cbe-cac1ba0f7d7e
+		summarizeBy: none
+		sourceColumn: State
+
+	partition dim_market = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_market.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Market", type text}, {"District", type text}, {"State", type text}}, "en-US")
+				in
+				    Typed
+

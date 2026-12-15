@@ -1,0 +1,105 @@
+table model_results
+	lineageTag: 85ea32e1-1dc9-40fd-a0b5-e1c8487a2809
+
+	column Split
+		dataType: string
+		lineageTag: d58a59a8-7979-4085-bed1-4ea6f2e39f6b
+		summarizeBy: none
+		sourceColumn: Split
+
+	column Horizon
+		dataType: string
+		lineageTag: 21a83a4c-fcbd-4a1c-a97e-8e8ed179b990
+		summarizeBy: none
+		sourceColumn: Horizon
+
+	column Family
+		dataType: string
+		lineageTag: 3054204e-dc68-453e-a909-de5208b919f4
+		summarizeBy: none
+		sourceColumn: Family
+
+	column Model
+		dataType: string
+		lineageTag: bb2437d5-c1dd-4ea2-aeed-42808ac1e3c3
+		summarizeBy: none
+		sourceColumn: Model
+
+	column RMSE
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cdb6830e-b20e-478d-9330-5538fa41a1f8
+		summarizeBy: none
+		sourceColumn: RMSE
+
+	column MAE
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3677591e-31aa-41ff-b352-9dd98351d0ab
+		summarizeBy: none
+		sourceColumn: MAE
+
+	column MAPE
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dba8b304-0d19-4942-bfee-1e3e9f4ddd12
+		summarizeBy: none
+		sourceColumn: MAPE
+
+	column RMSE_vs_naive
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7527b97d-53bc-48d4-8afb-3fc5186575d9
+		summarizeBy: none
+		sourceColumn: RMSE_vs_naive
+
+	column GainVsNaivePct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8f90cab7-5f9d-454a-b4e5-2218773f6b50
+		summarizeBy: none
+		sourceColumn: GainVsNaivePct
+
+	column DM_p_vs_naive
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6c3052cd-427c-4060-b650-eb5d767f1567
+		summarizeBy: none
+		sourceColumn: DM_p_vs_naive
+
+	column DM_p_vs_VECM
+		dataType: double
+		formatString: #,0.00
+		lineageTag: abc99ef2-55d0-4c21-8da5-1ef122d4bce2
+		summarizeBy: none
+		sourceColumn: DM_p_vs_VECM
+
+	column BeatsNaiveSignificantly
+		dataType: boolean
+		lineageTag: 65ca629c-a261-4952-bfde-8b50b7ed5563
+		summarizeBy: none
+		sourceColumn: BeatsNaiveSignificantly
+
+	column RMSE_all_days
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ccf1a3f6-fc09-469a-a798-54605c291cc1
+		summarizeBy: none
+		sourceColumn: RMSE_all_days
+
+	column IsReference
+		dataType: boolean
+		lineageTag: 0a820b43-5361-4683-ae57-1cdff7cf97e5
+		summarizeBy: none
+		sourceColumn: IsReference
+
+	partition model_results = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "model_results.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Split", type text}, {"Horizon", type text}, {"Family", type text}, {"Model", type text}, {"RMSE", type number}, {"MAE", type number}, {"MAPE", type number}, {"RMSE_vs_naive", type number}, {"GainVsNaivePct", type number}, {"DM_p_vs_naive", type number}, {"DM_p_vs_VECM", type number}, {"BeatsNaiveSignificantly", type logical}, {"RMSE_all_days", type number}, {"IsReference", type logical}}, "en-US")
+				in
+				    Typed
+

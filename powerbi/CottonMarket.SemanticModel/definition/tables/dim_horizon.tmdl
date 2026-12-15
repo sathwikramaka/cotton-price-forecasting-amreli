@@ -1,0 +1,19 @@
+table dim_horizon
+	lineageTag: 5c8a909d-15fc-4f4f-8e22-bc9639fe0565
+
+	column Horizon
+		dataType: string
+		lineageTag: 3747bc5a-7e5f-4fdf-96ed-74bddf82b1f5
+		summarizeBy: none
+		sourceColumn: Horizon
+
+	partition dim_horizon = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_horizon.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Horizon", type text}}, "en-US")
+				in
+				    Typed
+

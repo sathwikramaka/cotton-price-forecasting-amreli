@@ -1,0 +1,53 @@
+Split,Horizon,Family,Model,RMSE,MAE,MAPE,RMSE_vs_naive,GainVsNaivePct,DM_p_vs_naive,DM_p_vs_VECM,BeatsNaiveSignificantly,RMSE_all_days,IsReference
+"70:30 (volatile test, Jul 2021–2025)",Next day,Statistical,ARIMA,261.6526,143.0144,1.7961,0.8969,10.309999999999997,0.0225,0.5635,True,229.7363,False
+"70:30 (volatile test, Jul 2021–2025)",Next day,Statistical,SARIMA,261.3485,142.6865,1.7917,0.8959,10.409999999999997,0.022,0.4526,True,229.4993,False
+"70:30 (volatile test, Jul 2021–2025)",Next day,Statistical,ARIMAX (crude),261.6887,143.1419,1.7975,0.8971,10.29,0.0227,0.5809,True,229.8084,False
+"70:30 (volatile test, Jul 2021–2025)",Next day,Statistical,SARIMAX (crude),261.3909,142.8413,1.7934,0.896,10.399999999999999,0.0222,0.4736,True,229.5748,False
+"70:30 (volatile test, Jul 2021–2025)",Next day,Statistical,VAR (levels),263.1005,143.4676,1.7976,0.9019,9.809999999999997,0.0191,0.7746,True,231.5784,False
+"70:30 (volatile test, Jul 2021–2025)",Next day,Statistical,VAR (differences),264.7324,143.7158,1.8036,0.9075,9.250000000000004,0.0225,0.0094,True,232.5532,False
+"70:30 (volatile test, Jul 2021–2025)",Next day,Statistical,VECM,262.7547,142.7134,1.7926,0.9007,9.930000000000005,0.0172,,True,231.0298,True
+"70:30 (volatile test, Jul 2021–2025)",Next day,ML,Linear Regression,265.0004,145.4043,1.8237,0.9084,9.160000000000002,0.0296,0.1904,True,232.5443,False
+"70:30 (volatile test, Jul 2021–2025)",Next day,ML,Ridge,265.6268,144.2802,1.8117,0.9106,8.940000000000003,0.0239,0.0887,True,233.6013,False
+"70:30 (volatile test, Jul 2021–2025)",Next day,ML,XGBoost,267.9239,140.029,1.7592,0.9184,8.16,0.0059,0.2084,True,238.2054,False
+"70:30 (volatile test, Jul 2021–2025)",Next day,DL,MLP,256.897,139.5042,1.7563,0.8806,11.939999999999994,0.0213,0.1404,True,225.1694,False
+"70:30 (volatile test, Jul 2021–2025)",Next day,DL,GRU,262.6716,141.1954,1.7731,0.9004,9.960000000000003,0.0114,0.9697,True,231.2465,False
+"70:30 (volatile test, Jul 2021–2025)",Next day,Benchmark,Naive,291.7165,147.0943,1.8443,1.0,0.0,,0.0172,False,263.478,False
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,Statistical,ARIMA,1300.2618,811.1762,9.091,1.0007,-0.06999999999999229,,,False,1263.6545,False
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,Statistical,SARIMA,1270.4596,797.3084,8.9829,0.9778,2.2199999999999998,,,False,1234.4526,False
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,Statistical,ARIMAX (crude),1302.1373,812.4154,9.103,1.0022,-0.21999999999999797,,,False,1265.4958,False
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,Statistical,SARIMAX (crude),1271.8088,797.7458,8.985,0.9788,2.1199999999999997,,,False,1235.7689,False
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,Statistical,VAR (levels),2629.031,2395.9582,29.3508,2.0234,-102.34,,,False,2621.859,False
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,Statistical,VAR (differences),1436.1152,1219.2422,15.0852,1.1053,-10.529999999999994,,,False,1434.3332,False
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,Statistical,VECM,1294.3716,807.7631,9.06,0.9962,0.38000000000000256,,,False,1257.8701,True
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,ML,Linear Regression,1302.216,997.8703,12.0163,1.0022,-0.21999999999999797,,,False,1283.1763,False
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,ML,Ridge,1313.9513,1014.9744,12.2181,1.0113,-1.1300000000000088,,,False,1294.5927,False
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,ML,XGBoost,4076.0694,3820.8469,48.4812,3.1371,-213.71000000000004,,,False,4155.5077,False
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,DL,MLP,2699.6568,2476.0882,30.9274,2.0777,-107.77000000000001,,,False,2737.8159,False
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,DL,GRU,2883.282,2673.2406,33.4726,2.2191,-121.91000000000001,,,False,2926.3123,False
+"70:30 (volatile test, Jul 2021–2025)",Years ahead,Benchmark,Naive,1299.3277,810.5467,9.0849,1.0,0.0,,,False,1262.7386,False
+"80:20 (calm test, 2023–2025)",Next day,Statistical,ARIMA,119.5825,83.0021,1.1221,0.9985,0.14999999999999458,0.9484,0.0154,False,119.6815,False
+"80:20 (calm test, 2023–2025)",Next day,Statistical,SARIMA,119.7849,83.1828,1.1243,1.0002,-0.019999999999997797,0.994,0.0135,False,119.6229,False
+"80:20 (calm test, 2023–2025)",Next day,Statistical,ARIMAX (crude),119.583,83.0395,1.1227,0.9985,0.14999999999999458,0.9483,0.0154,False,119.6781,False
+"80:20 (calm test, 2023–2025)",Next day,Statistical,SARIMAX (crude),119.7834,83.2003,1.1246,1.0002,-0.019999999999997797,0.9944,0.0133,False,119.6194,False
+"80:20 (calm test, 2023–2025)",Next day,Statistical,VAR (levels),117.5264,81.5854,1.1024,0.9813,1.870000000000005,0.3424,0.977,False,118.1972,False
+"80:20 (calm test, 2023–2025)",Next day,Statistical,VAR (differences),118.1806,82.2644,1.1122,0.9868,1.319999999999999,0.5319,0.3081,False,118.7133,False
+"80:20 (calm test, 2023–2025)",Next day,Statistical,VECM,117.5326,81.7081,1.1044,0.9814,1.859999999999995,0.3535,,False,118.1257,True
+"80:20 (calm test, 2023–2025)",Next day,ML,Linear Regression,120.4625,83.4041,1.127,1.0058,-0.5800000000000027,0.79,0.0028,False,120.3302,False
+"80:20 (calm test, 2023–2025)",Next day,ML,Ridge,119.8123,82.7704,1.1187,1.0004,-0.039999999999995595,0.9851,0.0067,False,120.2625,False
+"80:20 (calm test, 2023–2025)",Next day,ML,XGBoost,114.4108,77.9587,1.0552,0.9553,4.469999999999996,0.0074,0.0242,True,120.7902,False
+"80:20 (calm test, 2023–2025)",Next day,DL,MLP,116.7066,79.3025,1.0739,0.9745,2.5499999999999967,0.1708,0.5823,False,116.9913,False
+"80:20 (calm test, 2023–2025)",Next day,DL,GRU,117.7348,80.9311,1.095,0.9831,1.6900000000000026,0.4488,0.8402,False,118.8883,False
+"80:20 (calm test, 2023–2025)",Next day,Benchmark,Naive,119.7638,81.2239,1.0995,1.0,0.0,,0.3535,False,132.5938,False
+"80:20 (calm test, 2023–2025)",Years ahead,Statistical,ARIMA,778.3349,706.4519,9.8187,0.7774,22.26,,,False,774.2645,False
+"80:20 (calm test, 2023–2025)",Years ahead,Statistical,SARIMA,740.3348,670.0059,9.3131,0.7394,26.060000000000006,,,False,736.9393,False
+"80:20 (calm test, 2023–2025)",Years ahead,Statistical,ARIMAX (crude),778.7319,706.8322,9.824,0.7778,22.219999999999995,,,False,774.6553,False
+"80:20 (calm test, 2023–2025)",Years ahead,Statistical,SARIMAX (crude),741.3519,670.9825,9.3266,0.7404,25.960000000000004,,,False,737.9371,False
+"80:20 (calm test, 2023–2025)",Years ahead,Statistical,VAR (levels),587.7651,462.9532,6.2179,0.587,41.300000000000004,,,False,595.0011,False
+"80:20 (calm test, 2023–2025)",Years ahead,Statistical,VAR (differences),1400.14,1317.5737,18.1351,1.3984,-39.84000000000001,,,False,1425.0732,False
+"80:20 (calm test, 2023–2025)",Years ahead,Statistical,VECM,767.6172,695.9979,9.6743,0.7667,23.329999999999995,,,False,763.7532,True
+"80:20 (calm test, 2023–2025)",Years ahead,ML,Linear Regression,920.2707,846.5275,11.7149,0.9191,8.089999999999996,,,False,937.6338,False
+"80:20 (calm test, 2023–2025)",Years ahead,ML,Ridge,1081.7976,1008.9878,13.9371,1.0805,-8.05,,,False,1098.4094,False
+"80:20 (calm test, 2023–2025)",Years ahead,ML,XGBoost,568.5168,440.2431,5.9738,0.5678,43.220000000000006,,,False,566.221,False
+"80:20 (calm test, 2023–2025)",Years ahead,DL,MLP,543.4207,419.2832,5.6334,0.5428,45.720000000000006,,,False,546.1505,False
+"80:20 (calm test, 2023–2025)",Years ahead,DL,GRU,1453.1331,1150.0494,15.4379,1.4513,-45.13,,,False,1500.9673,False
+"80:20 (calm test, 2023–2025)",Years ahead,Benchmark,Naive,1001.235,930.8284,12.9041,1.0,0.0,,,False,994.5207,False

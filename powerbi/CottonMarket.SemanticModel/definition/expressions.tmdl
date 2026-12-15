@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Projects\My Projects\GitHub\cotton-price-forecasting-amreli\powerbi\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 30c2fe43-7829-4cbe-a42a-13e164a1e177
+
+	annotation PBI_ResultType = Text
+

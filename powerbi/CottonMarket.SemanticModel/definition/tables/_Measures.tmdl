@@ -1,0 +1,169 @@
+table _Measures
+	lineageTag: ccda0b53-ebb3-4c4d-b84d-8b053aedabf6
+
+	measure 'Avg Price' = AVERAGE ( fact_price[ModalPrice] )
+		formatString: ₹ #,0
+		displayFolder: Market
+		lineageTag: f32e4b21-0cb5-4b47-ab1d-a06775414066
+
+	measure 'Amreli Price' = CALCULATE ( [Avg Price], dim_market[Market] = "Amreli" )
+		formatString: ₹ #,0
+		displayFolder: Market
+		lineageTag: 2b5becbc-4824-474e-9b1c-f87271ceb179
+
+	measure 'Rajkot Price' = CALCULATE ( [Avg Price], dim_market[Market] = "Rajkot" )
+		formatString: ₹ #,0
+		displayFolder: Market
+		lineageTag: 159c4dfe-aa13-4fed-b130-e3797f45bb04
+
+	measure 'Spread Amreli vs Rajkot' = [Amreli Price] - [Rajkot Price]
+		formatString: ₹ #,0
+		displayFolder: Market
+		lineageTag: 445915e8-f11d-451f-919b-870ad8c92169
+
+	measure 'Latest Date' = MAX ( fact_price[Date] )
+		formatString: dd-mmm-yyyy
+		displayFolder: Market
+		lineageTag: 209bdd9c-1cb1-4abe-8d8f-c1ae1233c16b
+
+	measure 'Latest Price' =
+			VAR d = MAX ( fact_price[Date] )
+			RETURN
+			    CALCULATE ( [Avg Price], dim_date[Date] = d )
+		formatString: ₹ #,0
+		displayFolder: Market
+		lineageTag: bbad5163-782b-4094-998f-29219890e47d
+
+	measure 'Peak Price' = MAX ( fact_price[ModalPrice] )
+		formatString: ₹ #,0
+		displayFolder: Market
+		lineageTag: 12198769-7372-4257-aeb0-809a44764b0d
+
+	measure 'Lowest Price' = MIN ( fact_price[ModalPrice] )
+		formatString: ₹ #,0
+		displayFolder: Market
+		lineageTag: 1a4dc6df-9b4f-455e-a6cf-353718f6807a
+
+	measure 'Price Change YoY %' =
+			VAR cur = [Avg Price]
+			VAR prev = CALCULATE ( [Avg Price], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+			RETURN
+			    IF ( NOT ISBLANK ( prev ), DIVIDE ( cur - prev, prev ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Market
+		lineageTag: 65cc63ef-0d22-4b1c-b835-dff2c69930cc
+
+	measure 'Price Variability (CV)' = CALCULATE ( DIVIDE ( STDEV.S ( fact_price[ModalPrice] ), AVERAGE ( fact_price[ModalPrice] ) ), fact_price[IsOriginal] = TRUE () )
+		formatString: 0.0%
+		displayFolder: Market
+		lineageTag: ccba5139-c206-4c0b-a88f-04c3b7516eef
+
+	measure 'Seasonal Index %' =
+			VAR idx =
+			    AVERAGEX (
+			        VALUES ( dim_date[Season] ),
+			        DIVIDE (
+			            [Avg Price],
+			            CALCULATE ( [Avg Price], REMOVEFILTERS ( dim_date[Month], dim_date[SeasonMonthNum], dim_date[MonthNum], dim_date[MonthStart], dim_date[YearMonth] ) )
+			        )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( idx ), idx - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Market
+		lineageTag: cea25085-38ba-461b-9c1d-61196da30a7e
+
+	measure 'Original Quote Share' = DIVIDE ( CALCULATE ( COUNTROWS ( fact_price ), fact_price[IsOriginal] = TRUE () ), COUNTROWS ( fact_price ) )
+		formatString: 0.0%
+		displayFolder: Market
+		lineageTag: 9360c8d5-c9e9-4138-a25c-1b8413a82dc6
+
+	measure 'Avg Daily Range' = AVERAGE ( fact_price[DailyRange] )
+		formatString: ₹ #,0
+		displayFolder: Market
+		lineageTag: 0532b0a1-04b1-4bee-9bc3-247bd12be98f
+
+	measure 'One Test Setup' = HASONEVALUE ( dim_split[Split] ) && HASONEVALUE ( dim_horizon[Horizon] )
+		displayFolder: Forecast
+		lineageTag: 8890e186-f4f0-45cc-b443-2df24b32b96f
+
+	measure 'Leaderboard RMSE' = IF ( [One Test Setup], MIN ( model_results[RMSE] ) )
+		formatString: ₹ #,0
+		displayFolder: Forecast
+		lineageTag: 6cca40b8-437d-4dcd-8eea-9e4df4ab9281
+
+	measure 'Leaderboard Gain vs Naive %' = IF ( [One Test Setup], MIN ( model_results[GainVsNaivePct] ) / 100 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Forecast
+		lineageTag: 3829c896-b784-4f7e-9203-411b0be2bf18
+
+	measure 'Leaderboard DM p vs Naive' = IF ( [One Test Setup], MIN ( model_results[DM_p_vs_naive] ) )
+		formatString: 0.000
+		displayFolder: Forecast
+		lineageTag: 5a056499-5b44-4663-9ea0-7817da1c90f1
+
+	measure 'Naive RMSE' = IF ( [One Test Setup], CALCULATE ( MIN ( model_results[RMSE] ), REMOVEFILTERS ( dim_model ), dim_model[Model] = "Naive" ) )
+		formatString: ₹ #,0
+		displayFolder: Forecast
+		lineageTag: 8c043251-5ede-4ade-8e30-512040209b05
+
+	measure 'Best Model' =
+			VAR t = CALCULATETABLE ( FILTER ( model_results, model_results[Model] <> "Naive" ), REMOVEFILTERS ( dim_model ) )
+			VAR r = MINX ( t, model_results[RMSE] )
+			RETURN
+			    IF ( [One Test Setup], MAXX ( FILTER ( t, model_results[RMSE] = r ), model_results[Model] ), "Pick one split and one horizon" )
+		displayFolder: Forecast
+		lineageTag: a5ae4d8b-452a-4850-a319-4c470743fb39
+
+	measure 'Best Model RMSE' =
+			VAR t = CALCULATETABLE ( FILTER ( model_results, model_results[Model] <> "Naive" ), REMOVEFILTERS ( dim_model ) )
+			RETURN
+			    IF ( [One Test Setup], MINX ( t, model_results[RMSE] ) )
+		formatString: ₹ #,0
+		displayFolder: Forecast
+		lineageTag: 6d76ccb4-7614-486c-a335-4f81f5f53005
+
+	measure 'Best Gain vs Naive %' = IF ( [One Test Setup], 1 - DIVIDE ( [Best Model RMSE], [Naive RMSE] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Forecast
+		lineageTag: cdf7152b-3e4c-402d-ad5d-8928a9df797a
+
+	measure 'Models Beating Naive' = IF ( [One Test Setup], CALCULATE ( COUNTROWS ( model_results ), model_results[BeatsNaiveSignificantly] = TRUE (), REMOVEFILTERS ( dim_model ) ) + 0 )
+		formatString: 0
+		displayFolder: Forecast
+		lineageTag: 9941afb9-b640-4403-b0b2-f62c3859b1bb
+
+	measure 'Actual Price' = IF ( [One Test Setup], CALCULATE ( AVERAGE ( fact_forecast[Actual] ), fact_forecast[IsOriginal] = TRUE (), REMOVEFILTERS ( dim_model ), dim_model[Model] = "Naive" ) )
+		formatString: ₹ #,0
+		displayFolder: Forecast
+		lineageTag: 87465309-2e85-458c-88e8-c4043a46f72f
+
+	measure 'Predicted Price' =
+			VAR m = SELECTEDVALUE ( 'Chart Model'[Model], "XGBoost" )
+			RETURN
+			    IF ( [One Test Setup], CALCULATE ( AVERAGE ( fact_forecast[Predicted] ), fact_forecast[IsOriginal] = TRUE (), REMOVEFILTERS ( dim_model ), dim_model[Model] = m ) )
+		formatString: ₹ #,0
+		displayFolder: Forecast
+		lineageTag: d4ae6319-459c-41e0-9aa2-8993ff36835e
+
+	measure 'YoY Label' =
+			VAR x = [Price Change YoY %]
+			RETURN
+			    IF ( ISBLANK ( x ), "–", IF ( x >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( x ), "0.0%" ) )
+		displayFolder: Market
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 053acc73-670e-4b39-896d-33b0dd6f0a55
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
