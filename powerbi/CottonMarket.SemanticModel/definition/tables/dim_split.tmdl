@@ -11,7 +11,7 @@ table dim_split
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "dim_split.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Source = Csv.Document((if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "dim_split.csv") else File.Contents(DataFolder & "dim_split.csv")), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Split", type text}}, "en-US")
 				in

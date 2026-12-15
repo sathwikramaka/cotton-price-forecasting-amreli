@@ -73,7 +73,7 @@ table fact_price
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "fact_price.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Source = Csv.Document((if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "fact_price.csv") else File.Contents(DataFolder & "fact_price.csv")), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Date", type date}, {"Market", type text}, {"MinPrice", type number}, {"MaxPrice", type number}, {"ModalPrice", type number}, {"DailyRange", type number}, {"LogReturn", type number}, {"Source", type text}, {"SourceGroup", type text}, {"IsOriginal", type logical}}, "en-US")
 				in

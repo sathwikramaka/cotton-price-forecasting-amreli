@@ -18,9 +18,9 @@ Interaction: page navigation buttons, season / market / year-range filters, cros
 
 ## Open it
 
-1. Run `cotton_powerbi_data_prep.ipynb` (writes the tables to `data/`; the RMSE it recomputes matches `results/amreli_model_comparison_all.csv`).
-2. Open `CottonMarket.pbip` in Power BI Desktop.
-3. If your clone is not at `C:\Projects\My Projects\GitHub\cotton-price-forecasting-amreli`, set **Transform data → Edit parameters → DataFolder** to your `powerbi\data\` folder, then **Refresh**.
+1. Clone the repository (or download `powerbi/`) and open `CottonMarket.pbip` in Power BI Desktop.
+2. Click **Refresh**. The data loads straight from this repository on GitHub, so it works on any computer; choose **Anonymous** if Power BI asks how to connect.
+3. To work offline, run `cotton_powerbi_data_prep.ipynb` (it writes the tables to `data/`; the RMSE it recomputes matches `results/amreli_model_comparison_all.csv`), then set **Transform data → Edit parameters → DataFolder** to your local `powerbi\data\` folder, ending with a backslash.
 
 ## Model
 

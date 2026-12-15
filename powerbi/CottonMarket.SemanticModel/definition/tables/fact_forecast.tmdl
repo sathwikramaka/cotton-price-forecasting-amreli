@@ -74,7 +74,7 @@ table fact_forecast
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "fact_forecast.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Source = Csv.Document((if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "fact_forecast.csv") else File.Contents(DataFolder & "fact_forecast.csv")), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Split", type text}, {"Horizon", type text}, {"Date", type date}, {"Model", type text}, {"IsOriginal", type logical}, {"Actual", type number}, {"Predicted", type number}, {"Error", type number}, {"AbsError", type number}, {"SqError", type number}}, "en-US")
 				in
