@@ -20,6 +20,8 @@
 
 </div>
 
+📑 **[The results in 10 slides (PDF)](docs/Cotton-price-forecasting-Amreli.pdf)**
+
 ---
 
 ## 📊 Key results
